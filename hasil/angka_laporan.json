@@ -1,0 +1,29 @@
+{
+  "label_hujan": 1588,
+  "label_kemarau": 945,
+  "uji_hujan": 428,
+  "uji_kemarau": 278,
+  "cm": [
+    [
+      216,
+      62
+    ],
+    [
+      85,
+      343
+    ]
+  ],
+  "tn": 216,
+  "fp": 62,
+  "fn": 85,
+  "tp": 343,
+  "uji_total": 706,
+  "tanggal_awal": "2020-01-01",
+  "tanggal_akhir": "2026-12-07",
+  "bulan_data": 2533,
+  "cv_rata_f1": 0.6209,
+  "cv_simpangan_f1": 0.0858,
+  "cv_rata_bal": 0.633,
+  "cv_simpangan_bal": 0.0597,
+  "jumlah_uji_kemarau": 278
+}

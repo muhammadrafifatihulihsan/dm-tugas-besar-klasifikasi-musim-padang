@@ -1,0 +1,334 @@
+{
+  "judul": "Klasifikasi Periode Musim Hujan dan Kemarau di Kota Padang Menggunakan Random Forest",
+  "dataset_baris": 2533,
+  "dataset_kolom": 14,
+  "tanggal_awal": "2020-01-01",
+  "tanggal_akhir": "2026-12-07",
+  "hari_hujan": 1588,
+  "hari_kemarau": 945,
+  "ambang_dasarian_mm": 75.0,
+  "konfirmasi_dasarian": 2,
+  "jumlah_fitur": 25,
+  "latih": 1786,
+  "uji": 706,
+  "periode_latih": [
+    "2020-01-31",
+    "2024-12-20"
+  ],
+  "periode_uji": [
+    "2025-01-01",
+    "2026-12-07"
+  ],
+  "purge": [
+    "2024-12-21",
+    "2024-12-31"
+  ],
+  "threshold": 0.47,
+  "cv_macro_f1": 0.5569,
+  "cv_balanced_accuracy": 0.5575,
+  "hasil_model": {
+    "Random Forest": {
+      "accuracy": 0.7917847025495751,
+      "balanced_accuracy": 0.7891901432125328,
+      "macro_f1": 0.7848217007010058,
+      "roc_auc": 0.8558545686815033,
+      "confusion_matrix": [
+        [
+          216,
+          62
+        ],
+        [
+          85,
+          343
+        ]
+      ]
+    },
+    "Regresi Logistik": {
+      "accuracy": 0.7294617563739377,
+      "balanced_accuracy": 0.7346365897935857,
+      "macro_f1": 0.724684403628516,
+      "roc_auc": 0.8311453640825657,
+      "confusion_matrix": [
+        [
+          211,
+          67
+        ],
+        [
+          124,
+          304
+        ]
+      ]
+    },
+    "Gradient Boosting": {
+      "accuracy": 0.8116147308781869,
+      "balanced_accuracy": 0.7954598937672293,
+      "macro_f1": 0.7995803691300236,
+      "roc_auc": 0.8765548309016339,
+      "confusion_matrix": [
+        [
+          200,
+          78
+        ],
+        [
+          55,
+          373
+        ]
+      ]
+    },
+    "Baseline mayoritas": {
+      "accuracy": 0.6062322946175638,
+      "balanced_accuracy": 0.5,
+      "macro_f1": 0.37742504409171074,
+      "roc_auc": 0.5,
+      "confusion_matrix": [
+        [
+          0,
+          278
+        ],
+        [
+          0,
+          428
+        ]
+      ]
+    },
+    "Versi dump (fitur hari berjalan)": {
+      "accuracy": 0.7988668555240793,
+      "balanced_accuracy": 0.8007042963759833,
+      "macro_f1": 0.7934822017139089,
+      "roc_auc": 0.8732854837625227,
+      "confusion_matrix": [
+        [
+          225,
+          53
+        ],
+        [
+          89,
+          339
+        ]
+      ]
+    }
+  },
+  "rolling_origin": [
+    {
+      "nama": "Latih 2020-2022, uji 2023",
+      "latih": 1066,
+      "uji": 365,
+      "accuracy": 0.6164383561643836,
+      "balanced_accuracy": 0.6002982287022534,
+      "macro_f1": 0.5741666666666667,
+      "roc_auc": 0.6600192794312566,
+      "confusion_matrix": [
+        [
+          55,
+          117
+        ],
+        [
+          23,
+          170
+        ]
+      ]
+    },
+    {
+      "nama": "Latih 2020-2023, uji 2024",
+      "latih": 1431,
+      "uji": 366,
+      "accuracy": 0.7950819672131147,
+      "balanced_accuracy": 0.7032075748678802,
+      "macro_f1": 0.7205680256527714,
+      "roc_auc": 0.7658543746330005,
+      "confusion_matrix": [
+        [
+          51,
+          53
+        ],
+        [
+          22,
+          240
+        ]
+      ]
+    },
+    {
+      "nama": "Latih 2020-2024, uji 2025-2026",
+      "latih": 1786,
+      "uji": 717,
+      "accuracy": 0.7949790794979079,
+      "balanced_accuracy": 0.791678274692319,
+      "macro_f1": 0.787092082537951,
+      "roc_auc": 0.8582209403320169,
+      "confusion_matrix": [
+        [
+          216,
+          62
+        ],
+        [
+          85,
+          354
+        ]
+      ]
+    }
+  ],
+  "validasi_lipatan": [
+    {
+      "lipatan": 1,
+      "latih": 338,
+      "uji": 357,
+      "accuracy": 0.5994397759103641,
+      "balanced_accuracy": 0.5806878306878307,
+      "macro_f1": 0.5424430641821947,
+      "roc_auc": 0.6772801713277904,
+      "confusion_matrix": [
+        [
+          44,
+          124
+        ],
+        [
+          19,
+          170
+        ]
+      ]
+    },
+    {
+      "lipatan": 2,
+      "latih": 695,
+      "uji": 357,
+      "accuracy": 0.6862745098039216,
+      "balanced_accuracy": 0.6609959738631114,
+      "macro_f1": 0.6634343434343435,
+      "roc_auc": 0.6693287571777441,
+      "confusion_matrix": [
+        [
+          76,
+          63
+        ],
+        [
+          49,
+          169
+        ]
+      ]
+    },
+    {
+      "lipatan": 3,
+      "latih": 1052,
+      "uji": 357,
+      "accuracy": 0.5966386554621849,
+      "balanced_accuracy": 0.586502199874293,
+      "macro_f1": 0.5568275862068965,
+      "roc_auc": 0.6120050282840981,
+      "confusion_matrix": [
+        [
+          53,
+          119
+        ],
+        [
+          25,
+          160
+        ]
+      ]
+    },
+    {
+      "lipatan": 4,
+      "latih": 1409,
+      "uji": 357,
+      "accuracy": 0.7927170868347339,
+      "balanced_accuracy": 0.7036903314077227,
+      "macro_f1": 0.7209994930719839,
+      "roc_auc": 0.7599954393432655,
+      "confusion_matrix": [
+        [
+          51,
+          53
+        ],
+        [
+          21,
+          232
+        ]
+      ]
+    }
+  ],
+  "selang_bootstrap": {
+    "recall_hujan": [
+      0.7618,
+      0.8389
+    ],
+    "precision_hujan": [
+      0.8106,
+      0.8811
+    ],
+    "resampel": 2000
+  },
+  "kurva_gain": [
+    {
+      "kapasitas": 50,
+      "positif_tertangkap": 47,
+      "presisi": 0.94
+    },
+    {
+      "kapasitas": 100,
+      "positif_tertangkap": 88,
+      "presisi": 0.88
+    },
+    {
+      "kapasitas": 150,
+      "positif_tertangkap": 135,
+      "presisi": 0.9
+    },
+    {
+      "kapasitas": 200,
+      "positif_tertangkap": 182,
+      "presisi": 0.91
+    },
+    {
+      "kapasitas": 300,
+      "positif_tertangkap": 269,
+      "presisi": 0.8967
+    },
+    {
+      "kapasitas": 400,
+      "positif_tertangkap": 340,
+      "presisi": 0.85
+    },
+    {
+      "kapasitas": 500,
+      "positif_tertangkap": 386,
+      "presisi": 0.772
+    }
+  ],
+  "contoh_kasus": {
+    "tanggal": "2026-12-07",
+    "musim_aktual": "hujan",
+    "probabilitas_hujan": 0.8821,
+    "prediksi": "hujan",
+    "hujan_7_hari_mm": 141.0,
+    "hujan_30_hari_mm": 745.6,
+    "suhu_30_hari_c": 24.4
+  },
+  "klasifikasi_uji": {
+    "0": {
+      "precision": 0.717607973421927,
+      "recall": 0.7769784172661871,
+      "f1-score": 0.7461139896373057,
+      "support": 278.0
+    },
+    "1": {
+      "precision": 0.8469135802469135,
+      "recall": 0.8014018691588785,
+      "f1-score": 0.8235294117647058,
+      "support": 428.0
+    },
+    "accuracy": 0.7917847025495751,
+    "macro avg": {
+      "precision": 0.7822607768344203,
+      "recall": 0.7891901432125328,
+      "f1-score": 0.7848217007010058,
+      "support": 706.0
+    },
+    "weighted avg": {
+      "precision": 0.7959972081543552,
+      "recall": 0.7917847025495751,
+      "f1-score": 0.7930457186323868,
+      "support": 706.0
+    }
+  },
+  "prediksi_2027_hujan": 196,
+  "prediksi_2027_kemarau": 169
+}

@@ -1,0 +1,39 @@
+{
+  "ambang": 0.47000000000000025,
+  "hasil_uji": [
+    {
+      "model": "Random Forest",
+      "akurasi": 0.7918,
+      "balanced": 0.7892,
+      "macro_f1": 0.7848,
+      "roc_auc": 0.8559
+    },
+    {
+      "model": "Regresi Logistik",
+      "akurasi": 0.7224,
+      "balanced": 0.7389,
+      "macro_f1": 0.7206,
+      "roc_auc": 0.8311
+    },
+    {
+      "model": "Gradient Boosting",
+      "akurasi": 0.8102,
+      "balanced": 0.7956,
+      "macro_f1": 0.7988,
+      "roc_auc": 0.8779
+    },
+    {
+      "model": "Baseline mayoritas",
+      "akurasi": 0.6062,
+      "balanced": 0.5,
+      "macro_f1": 0.3774,
+      "roc_auc": 0.5
+    }
+  ],
+  "confusion": {
+    "tn": 216,
+    "fp": 62,
+    "fn": 85,
+    "tp": 343
+  }
+}
