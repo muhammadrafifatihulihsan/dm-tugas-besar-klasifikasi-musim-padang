@@ -1,5 +1,5 @@
 {
-  "ambang": 0.47000000000000025,
+  "ambang": 0.47,
   "hasil_uji": [
     {
       "model": "Random Forest",
@@ -10,17 +10,17 @@
     },
     {
       "model": "Regresi Logistik",
-      "akurasi": 0.7224,
-      "balanced": 0.7389,
-      "macro_f1": 0.7206,
+      "akurasi": 0.7295,
+      "balanced": 0.7346,
+      "macro_f1": 0.7247,
       "roc_auc": 0.8311
     },
     {
       "model": "Gradient Boosting",
-      "akurasi": 0.8102,
-      "balanced": 0.7956,
-      "macro_f1": 0.7988,
-      "roc_auc": 0.8779
+      "akurasi": 0.8116,
+      "balanced": 0.7955,
+      "macro_f1": 0.7996,
+      "roc_auc": 0.8766
     },
     {
       "model": "Baseline mayoritas",

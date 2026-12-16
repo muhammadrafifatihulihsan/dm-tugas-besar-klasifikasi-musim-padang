@@ -60,8 +60,11 @@ plt.close(fig)
 banding = pd.read_csv(BASE / "hasil/perbandingan_model.csv")
 urut = banding[banding["model"].isin(["Baseline mayoritas", "Regresi Logistik", "Random Forest",
                                        "Gradient Boosting"])].copy()
+urut = urut.sort_values("macro_f1")
+warna = {"Baseline mayoritas": "#c8c8c8", "Regresi Logistik": "#9a9a9a",
+         "Random Forest": "#111111", "Gradient Boosting": "#6b6b6b"}
 fig, ax = plt.subplots(figsize=(6.6, 3.6))
-ax.barh(urut["model"], urut["macro_f1"], color=["#bdbdbd", "#8c8c8c", "#1f1f1f", "#555555"])
+ax.barh(urut["model"], urut["macro_f1"], color=[warna[m] for m in urut["model"]])
 for y, v in enumerate(urut["macro_f1"]):
     ax.text(v + 0.01, y, f"{v:.3f}".replace(".", ","), va="center", fontsize=11)
 ax.set_xlim(0, 0.95)
@@ -149,7 +152,8 @@ def catatan_kaki(slide, daftar):
         r.font.color.rgb = ABU
 
 
-def kaki(slide, nomor):
+def kaki(slide, nomor=None):
+    nomor = len(prs.slides)   # nomor mengikuti urutan slide
     tf = kotak(slide, KIRI, 7.08, 8.0, 0.25)
     tulis(tf, "Data Mining  ·  Kelompok 1", ukuran=9, warna=ABU_MUDA, after=0)
     tf2 = kotak(slide, 12.0, 7.08, 0.38, 0.25)
@@ -303,12 +307,10 @@ poin(tf, [
     ("Bisa dijelaskan. ", "Kepentingan atribut mudah dibaca pengguna."),
 ], ukuran=20, jarak=14)
 tf3 = kotak(s, KIRI, 5.75, LEBAR, 0.4)
-tulis(tf3, "Diuji: Random Forest 0,785  >  regresi logistik² 0,725  >  baseline³ 0,377",
-      ukuran=15, warna=ABU, after=0)
+tulis(tf3, "Gradient Boosting 0,800 sedikit lebih tinggi, tetapi selisih belum signifikan dan Random Forest lebih stabil di dua lipatan awal.",
+      ukuran=14, warna=ABU, after=0)
 catatan_kaki(s, [
-    "Bobot kelas membuat kesalahan pada kelas yang lebih sedikit dihukum lebih berat.",
-    "Regresi logistik adalah model sederhana yang mencari garis lurus terbaik.",
-    "Baseline adalah tebakan sederhana sebagai pembanding, misalnya selalu menebak hujan.",
+    "Bobot kelas membuat kesalahan pada kelas yang lebih sedikit dihukum lebih berat. Baseline adalah tebakan sederhana, misalnya selalu menebak hujan.",
 ])
 kaki(s, 5)
 
@@ -352,15 +354,36 @@ s.shapes.add_picture(str(G / "ppt_banding.png"), Inches(KIRI), Inches(1.75), hei
 tf = kotak(s, 8.5, 1.9, 3.9, 3.6)
 poin(tf, [
     "Baseline hanya 0,377.",
-    "Model utama tetap Random Forest.",
-    "Gradient Boosting¹ dilaporkan sebagai batas atas.",
+    "Random Forest 0,785, regresi logistik 0,725.",
+    "Gradient Boosting¹ 0,800, unggul tipis tetapi belum meyakinkan.",
 ], ukuran=16, jarak=14)
 catatan_kaki(s, [
     "Gradient Boosting adalah kumpulan pohon yang saling memperbaiki kesalahan pohon sebelumnya.",
 ])
 kaki(s, 8)
 
-# ------------------------------------------------------------------ slide 9
+# ------------------------------------------------------------------ slide 9 baru
+s = slide_baru()
+judul_slide(s, "Bukti pemilihan model")
+tabel(s, ["Periode uji", "Macro F1 RF", "Macro F1 GB", "Akurasi RF", "Akurasi GB"], [
+    ["2023", "0,574", "0,544", "61,6", "58,1"],
+    ["2024", "0,721", "0,651", "79,5", "74,0"],
+    ["2025-2026", "0,787", "0,805", "79,5", "81,6"],
+], lebar_kolom=[2.6, 2.3, 2.3, 2.1, 2.1], ukuran=16, y=1.65)
+tf = kotak(s, KIRI, 3.95, LEBAR, 2.1)
+poin(tf, [
+    "Selisih macro F1 pada data uji utama 0,018, dengan selang kepercayaan 95 persen -0,013 sampai 0,048.",
+    "Uji McNemar memberi nilai p 0,195, jadi belum ada bukti satu model lebih unggul.",
+    "Random Forest unggul di dua lipatan yang data latihnya lebih sedikit.",
+], ukuran=17, jarak=12)
+catatan_kaki(s, [
+    "Bootstrap berpasangan mengulang 2.000 sampel hari uji untuk mengukur batas wajar selisih dua model.",
+    "Uji McNemar membandingkan pasangan benar dan salah pada hari yang sama.",
+    "RF adalah Random Forest, GB adalah Gradient Boosting.",
+])
+kaki(s)
+
+# ------------------------------------------------------------------ slide 10
 s = slide_baru()
 judul_slide(s, "Atribut paling berpengaruh")
 s.shapes.add_picture(str(G / "ppt_importance.png"), Inches(KIRI), Inches(1.75), height=Inches(4.1))

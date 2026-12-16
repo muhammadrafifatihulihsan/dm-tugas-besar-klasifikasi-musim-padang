@@ -1,0 +1,164 @@
+{
+ "ambang_rf": 0.47000000000000025,
+ "oof_rf": 0.556891088181577,
+ "ambang_hgb": 0.5100000000000002,
+ "oof_hgb": 0.5197946317637082,
+ "rf": {
+  "accuracy": 0.7917847025495751,
+  "balanced_accuracy": 0.7891901432125328,
+  "macro_f1": 0.7848217007010058,
+  "roc_auc": 0.8558545686815033,
+  "confusion_matrix": [
+   [
+    216,
+    62
+   ],
+   [
+    85,
+    343
+   ]
+  ]
+ },
+ "hgb": {
+  "accuracy": 0.8130311614730878,
+  "balanced_accuracy": 0.8004101391783769,
+  "macro_f1": 0.8026396042287882,
+  "roc_auc": 0.8765548309016339,
+  "confusion_matrix": [
+   [
+    206,
+    72
+   ],
+   [
+    60,
+    368
+   ]
+  ]
+ },
+ "bootstrap_selisih_f1": {
+  "ci95": [
+   -0.012930523672065545,
+   0.048254014113352124
+  ],
+  "rata": 0.01761679421849909,
+  "porsi_hgb_lebih_baik": 0.8635
+ },
+ "mcnemar": {
+  "hgb_benar_rf_salah": 66,
+  "rf_benar_hgb_salah": 51,
+  "p": 0.19534905940457864
+ },
+ "rolling": [
+  {
+   "nama": "Latih 2020-2022, uji 2023",
+   "latih": 1066,
+   "uji": 365,
+   "Random Forest": {
+    "accuracy": 0.6164383561643836,
+    "balanced_accuracy": 0.6002982287022534,
+    "macro_f1": 0.5741666666666667,
+    "roc_auc": 0.6600192794312566,
+    "confusion_matrix": [
+     [
+      55,
+      117
+     ],
+     [
+      23,
+      170
+     ]
+    ]
+   },
+   "Gradient Boosting": {
+    "accuracy": 0.5808219178082191,
+    "balanced_accuracy": 0.5663031690565128,
+    "macro_f1": 0.5437835453275495,
+    "roc_auc": 0.6216411615857331,
+    "confusion_matrix": [
+     [
+      54,
+      118
+     ],
+     [
+      35,
+      158
+     ]
+    ]
+   }
+  },
+  {
+   "nama": "Latih 2020-2023, uji 2024",
+   "latih": 1431,
+   "uji": 366,
+   "Random Forest": {
+    "accuracy": 0.7950819672131147,
+    "balanced_accuracy": 0.7032075748678802,
+    "macro_f1": 0.7205680256527714,
+    "roc_auc": 0.7658543746330005,
+    "confusion_matrix": [
+     [
+      51,
+      53
+     ],
+     [
+      22,
+      240
+     ]
+    ]
+   },
+   "Gradient Boosting": {
+    "accuracy": 0.7404371584699454,
+    "balanced_accuracy": 0.6418452730475631,
+    "macro_f1": 0.6513621642217565,
+    "roc_auc": 0.7208969465648855,
+    "confusion_matrix": [
+     [
+      43,
+      61
+     ],
+     [
+      34,
+      228
+     ]
+    ]
+   }
+  },
+  {
+   "nama": "Latih 2020-2024, uji 2025-2026",
+   "latih": 1786,
+   "uji": 717,
+   "Random Forest": {
+    "accuracy": 0.7949790794979079,
+    "balanced_accuracy": 0.791678274692319,
+    "macro_f1": 0.787092082537951,
+    "roc_auc": 0.8582209403320169,
+    "confusion_matrix": [
+     [
+      216,
+      62
+     ],
+     [
+      85,
+      354
+     ]
+    ]
+   },
+   "Gradient Boosting": {
+    "accuracy": 0.8158995815899581,
+    "balanced_accuracy": 0.8021664672817554,
+    "macro_f1": 0.8045191672174488,
+    "roc_auc": 0.8794595303256257,
+    "confusion_matrix": [
+     [
+      206,
+      72
+     ],
+     [
+      60,
+      379
+     ]
+    ]
+   }
+  }
+ ]
+}
